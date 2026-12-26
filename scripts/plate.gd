@@ -1,0 +1,23 @@
+extends Panel
+var stuff = []
+func _can_drop_data(_pos, data):
+	return typeof(data) == TYPE_STRING
+
+func _drop_data(_pos, data):
+	if Data.needs_station.has(data):
+		$Label.text = "use the " + Data.needs_station[data] + " first!"
+		await get_tree().create_timer(1.0).timeout
+		show_stuff()
+		return
+		stuff.append(data)
+		show_stuff()
+		print(stuff)
+
+func show_stuff():
+	if stuff.size() == 0:
+		$Label.text = "drop stuff here"
+	else:
+		$Label.text = ", ".join(stuff)
+		
+
+	

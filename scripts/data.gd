@@ -1,0 +1,34 @@
+extends Node
+
+var recipes = {
+	"burger": ["bun","patty","lettuce","tomato","cheese"],
+	"salad": ["lettuce","tomato"],
+	"slider": ["bun","patty"],
+	"sandwich": ["bun","lettuce","tomato"],
+	"fries": ["potato"],
+	"soda": ["cola","ice"],
+	"smoothie": ["berry","ice"],
+	"cookie": ["dough"],
+	"combo": ["bun","patty","potato","cola"]
+}
+
+var prices = {"soda": 6, "salad": 8, "fries": 9, "slider": 10, "cookie": 12, "sandwich": 14, "smoothie": 16, "burger": 22, "combo": 32}
+
+var needs_station = {
+	"patty": "pan",
+	"tomato": "board",
+	"lettuce": "board",
+	"potato": "fryer",
+	"berry": "blender",
+	"dough": "oven"
+}
+
+var cook_times = {"pan": 3.0, "board": 2.0, "fryer": 4.0, "blender": 2.5, "oven": 5.0}
+
+var levels = [
+	{"goal": 50, "time": 75, "max_cust": 2, "rush": 1.0, "double": 0.0, "dishes": ["burger","slider","soda"]},
+	{"goal": 90, "time": 80, "max_cust": 3, "rush": 1.0, "double": 0.0, "dishes": ["burger","slider","soda","salad","fries"]},
+	{"goal": 150, "time": 90, "max_cust": 3, "rush": 1.1, "double": 0.2, "dishes": ["burger","slider","soda","salad","fries","sandwich","smoothie"]},
+	{"goal": 220, "time": 100, "max_cust": 4, "rush": 1.2, "double": 0.3, "dishes": ["burger","slider","soda","salad","fries","sandwich","smoothie","cookie"]},
+	{"goal": 320, "time": 110, "max_cust": 4, "rush": 1.3, "double": 0.4, "dishes": ["burger","slider","soda","salad","fries","sandwich","smoothie","cookie","combo"]}
+]

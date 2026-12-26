@@ -1,0 +1,103 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0eq1yq1rtjl8"]
+
+[ext_resource type="Script" uid="uid://bu4ocqtj1f4u7" path="res://scripts/ingredients.gd" id="1_7ilqw"]
+[ext_resource type="Script" uid="uid://b2lgbjp7wq6v4" path="res://scripts/plate.gd" id="2_mrp8g"]
+
+[node name="Kitchen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.9137255, 0.78039217, 1)
+
+[node name="Counter" type="ColorRect" parent="."]
+layout_mode = 0
+offset_top = 400.0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.95686275, 0.827451, 0.6509804, 1)
+
+[node name="Shelf" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 430.0
+offset_right = 70.0
+offset_bottom = 470.0
+columns = 5
+
+[node name="Bun" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+
+[node name="Dough" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "dough"
+
+[node name="Ice" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "ice"
+
+[node name="Berry" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "berry"
+
+[node name="Lettuce" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "lettuce"
+
+[node name="Tomato" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "tomato"
+
+[node name="Cheese" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "cheese"
+
+[node name="Potato" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "potato"
+
+[node name="Cola" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "cola"
+
+[node name="Patty" type="TextureRect" parent="Shelf"]
+layout_mode = 2
+script = ExtResource("1_7ilqw")
+food_name = "patty"
+
+[node name="Plate" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_mrp8g")
+
+[node name="Label" type="Label" parent="Plate"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 77.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "drop stuff here"
+horizontal_alignment = 1
+vertical_alignment = 1
