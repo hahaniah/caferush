@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3 uid="uid://c0eq1yq1rtjl8"]
+[gd_scene load_steps=4 format=3 uid="uid://c0eq1yq1rtjl8"]
 
 [ext_resource type="Script" uid="uid://bu4ocqtj1f4u7" path="res://scripts/ingredients.gd" id="1_7ilqw"]
 [ext_resource type="Script" uid="uid://b2lgbjp7wq6v4" path="res://scripts/plate.gd" id="2_mrp8g"]
+[ext_resource type="Script" uid="uid://c02algc0qiilf" path="res://scripts/station.gd" id="3_2b6py"]
 
 [node name="Kitchen" type="Control"]
 layout_mode = 3
@@ -101,3 +102,39 @@ grow_vertical = 2
 text = "drop stuff here"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Stations" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 820.0
+offset_top = 430.0
+offset_right = 860.0
+offset_bottom = 470.0
+columns = 3
+
+[node name="Pan" type="Panel" parent="Stations"]
+layout_mode = 2
+script = ExtResource("3_2b6py")
+
+[node name="Board" type="Panel" parent="Stations"]
+layout_mode = 2
+script = ExtResource("3_2b6py")
+kind = "board"
+label_text = "chop board"
+
+[node name="Fryer" type="Panel" parent="Stations"]
+layout_mode = 2
+script = ExtResource("3_2b6py")
+kind = "fryer"
+label_text = "fryer"
+
+[node name="Blender" type="Panel" parent="Stations"]
+layout_mode = 2
+script = ExtResource("3_2b6py")
+kind = "blender"
+label_text = "blender"
+
+[node name="Oven" type="Panel" parent="Stations"]
+layout_mode = 2
+script = ExtResource("3_2b6py")
+kind = "oven"
+label_text = "oven"

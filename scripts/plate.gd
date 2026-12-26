@@ -1,5 +1,10 @@
 extends Panel
 var stuff = []
+
+func _ready():
+	position = Vector2(560, 440)
+	size = Vector2(220, 220)
+	add_to_group("plate")
 func _can_drop_data(_pos, data):
 	return typeof(data) == TYPE_STRING
 
@@ -18,6 +23,8 @@ func show_stuff():
 		$Label.text = "drop stuff here"
 	else:
 		$Label.text = ", ".join(stuff)
-		
+func add_food(food):
+	stuff.append(food)
+	show_stuff()
 
 	
