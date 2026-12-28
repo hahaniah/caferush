@@ -117,6 +117,11 @@ columns = 3
 layout_mode = 2
 script = ExtResource("3_2b6py")
 
+[node name="Pan2" type="Panel" parent="Stations"]
+layout_mode = 2
+script = ExtResource("3_2b6py")
+label_text = "pan 2"
+
 [node name="Board" type="Panel" parent="Stations"]
 layout_mode = 2
 script = ExtResource("3_2b6py")

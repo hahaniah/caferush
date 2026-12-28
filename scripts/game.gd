@@ -4,12 +4,13 @@ var level = 0
 var unlocked = 1
 var bank = 0
 var stars = [0,0,0,0,0]
+var upg = {}
 
 func _ready():
 	load_game()
 
 func save_game():
-	var d = {"unlocked": unlocked, "bank": bank, "stars": stars}
+	var d = {"unlocked": unlocked, "bank": bank, "stars": stars, "upg": upg}
 	var f = FileAccess.open("user://save.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(d))
 
@@ -23,3 +24,7 @@ func load_game():
 	unlocked = int(d.get("unlocked", 1))
 	bank = int(d.get("bank", 0))
 	stars = d.get("stars", stars)
+	upg = d.get("upg", {})
+
+func upg_lvl(key):
+	return int(upg.get(key, 0))

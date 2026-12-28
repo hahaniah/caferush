@@ -32,3 +32,14 @@ var levels = [
 	{"goal": 220, "time": 100, "max_cust": 4, "rush": 1.2, "double": 0.3, "dishes": ["burger","slider","soda","salad","fries","sandwich","smoothie","cookie"]},
 	{"goal": 320, "time": 110, "max_cust": 4, "rush": 1.3, "double": 0.4, "dishes": ["burger","slider","soda","salad","fries","sandwich","smoothie","cookie","combo"]}
 ]
+var shop_items = [
+	{"key": "patience", "name": "calm customers", "cost": 50},
+	{"key": "tips", "name": "better tips", "cost": 60},
+	{"key": "time", "name": "extra time", "cost": 80},
+	{"key": "pan2", "name": "2nd pan", "cost": 120, "max": 1},
+	{"key": "fast_pan", "name": "faster pan", "cost": 70},
+	{"key": "fast_board", "name": "sharper knife", "cost": 50},
+	{"key": "fast_fryer", "name": "better fryer", "cost": 70},
+	{"key": "fast_blender", "name": "turbo blender", "cost": 60},
+	{"key": "fast_oven", "name": "hotter oven", "cost": 90}
+]

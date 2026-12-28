@@ -21,7 +21,9 @@ var playing = true
 func _ready():
 	get_tree().paused = false
 	level = Game.level
-	time_left = Data.levels[level]["time"]
+	time_left = Data.levels[level]["time"] + Game.upg_lvl("time") * 10
+	if Game.upg_lvl("pan2") == 0:
+		$Stations/Pan2.visible = false
 	update_hud()
 	spawn_customer()
 
@@ -66,7 +68,7 @@ func serve(c):
 			break
 
 	if idx != -1:
-		var earned = Data.prices[c.order[idx]] + int(c.patience / 10)
+		var earned = Data.prices[c.order[idx]] + int(c.patience / 10) + Game.upg_lvl("tips") * 3
 		streak += 1
 		earned += min(streak - 1, 5) * 2
 		money += earned

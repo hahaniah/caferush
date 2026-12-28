@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="caferush"
-run/main_scene="uid://c0eq1yq1rtjl8"
+run/main_scene="uid://bycqiw4kj3ym3"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 config/icon="res://icon.svg"
 

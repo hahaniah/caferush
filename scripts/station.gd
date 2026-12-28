@@ -33,7 +33,7 @@ func _drop_data(_pos, data):
 		return
 	state = "cooking"
 	food = data
-	timer = Data.cook_times[kind]
+	timer = Data.cook_times[kind] * (1 - Game.upg_lvl("fast_" + kind) * 0.2)
 	lbl.text = food + "..."
 
 func _process(delta):

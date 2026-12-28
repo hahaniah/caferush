@@ -33,7 +33,7 @@ func _process(delta):
 	if leaving:
 		return
 	var rush = Data.levels[kitchen.level]["rush"]
-	patience-= 5.0 * rush * delta
+	patience -= 5.0 * rush * (1 - Game.upg_lvl("patience") * 0.2) * delta
 	bar.value = patience
 
 	if patience < 30:

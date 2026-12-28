@@ -1,4 +1,6 @@
-[gd_scene format=3 uid="uid://bycqiw4kj3ym3"]
+[gd_scene load_steps=2 format=3 uid="uid://bycqiw4kj3ym3"]
+
+[ext_resource type="Script" uid="uid://bfkn25xfj7e02" path="res://scripts/title.gd" id="1_4ignj"]
 
 [node name="Title" type="Control"]
 layout_mode = 3
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_4ignj")
 
 [node name="Bg" type="ColorRect" parent="."]
 layout_mode = 1

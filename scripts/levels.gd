@@ -19,6 +19,9 @@ func _ready():
 	$BackBtn.pressed.connect(func():
 		get_tree().change_scene_to_file("res://scenes/title.tscn")
 	)
+	$ShopBtn.pressed.connect(func():
+		get_tree().change_scene_to_file("res://scenes/shop.tscn")
+	)
 
 func stars_txt(n):
 	var s = ""
