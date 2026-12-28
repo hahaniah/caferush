@@ -26,6 +26,10 @@ func _ready():
 		$Stations/Pan2.visible = false
 	update_hud()
 	spawn_customer()
+	if Game.show_story:
+		Game.show_story = false
+		show_story_popup()
+	
 
 func _process(delta):
 	if not playing:
@@ -53,6 +57,9 @@ func spawn_customer():
 		var d2 = dishes.pick_random()
 		if d2 != d:
 			c.order.append(d2)
+		# vips!! not on level 1 tho
+	if level > 0 and randf() < 0.17:
+		c.vip = true
 	customers.add_child(c)
 
 func serve(c):
@@ -71,6 +78,8 @@ func serve(c):
 		var earned = Data.prices[c.order[idx]] + int(c.patience / 10) + Game.upg_lvl("tips") * 3
 		streak += 1
 		earned += min(streak - 1, 5) * 2
+		if c.vip:
+			earned *= 2
 		money += earned
 		change_happy(2)
 		print("+$" + str(earned))
@@ -185,5 +194,49 @@ func star_text(n):
 			s += "☆"
 	return s
 	
+func show_story_popup():
+	var ch = Data.chapters[level]
+	get_tree().paused = true
 	
+	var dark = ColorRect.new()
+	dark.color = Color (0,0,0, 0.5)
+	dark.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dark.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(dark)
+	
+	var center = CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dark.add_child(center)
+	
+	var box = PanelContainer.new()
+	center.add_child(box)
+	
+	var v = VBoxContainer.new()
+	box.add_child(v)
+	
+	var title = Label.new()
+	title.text = ch["name"]
+	title.add_theme_font_size_override("font_size", 32)
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(title)
+	
+	var txt = Label.new()
+	txt.text = Data.chef_name + ": " + ch["says"]
+	txt.add_theme_font_size_override("font_size", 22)
+	txt.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	txt.custom_minimum_size = Vector2(450, 0)
+	v.add_child(txt)
+	
+	var btn = Button.new()
+	btn.text = "lets cook!"
+	btn.add_theme_font_size_override("font_size", 26)
+	v.add_child(btn)
+	
+	btn.pressed.connect(func():
+		dark.queue_free()
+		get_tree().paused = false
+	)
+		
+
+
 	

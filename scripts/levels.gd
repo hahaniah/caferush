@@ -9,6 +9,7 @@ func _ready():
 			b.text = "level " + str(i + 1) + "\n" + stars_txt(int(Game.stars[i]))
 			b.pressed.connect(func():
 				Game.level = i
+				Game.show_story = true
 				get_tree().change_scene_to_file("res://scenes/kitchen.tscn")
 			)
 		else:

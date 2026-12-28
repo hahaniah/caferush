@@ -43,3 +43,14 @@ var shop_items = [
 	{"key": "fast_blender", "name": "turbo blender", "cost": 60},
 	{"key": "fast_oven", "name": "hotter oven", "cost": 90}
 ]
+
+var chef_name = "Chef Pip"
+
+var chapters = [
+	{"name": "chapter 1: opening day", "says": "welcome to the cafe! our very first customers are lining up. take a deep breath and cook ur heart out!"},
+	{"name": "chapter 2: word gets out", "says": "someone posted about us online and the line is getting longer. new dishes on the menu today!"},
+	{"name": "chapter 3: lunch rush", "says": "lunch time!! these people are hungry and NOT patient. keep that streak going!"},
+	{"name": "chapter 4: the food critic", "says": "a famous food critic just walked in. no pressure but shes watching every dish"},
+	{"name": "chapter 5: grand finale", "says": "everyone in town wants a meal today. this is it chef, u got this!"}
+]
+	

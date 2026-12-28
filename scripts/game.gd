@@ -5,6 +5,7 @@ var unlocked = 1
 var bank = 0
 var stars = [0,0,0,0,0]
 var upg = {}
+var show_story = false
 
 func _ready():
 	load_game()
