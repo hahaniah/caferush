@@ -26,5 +26,19 @@ func show_stuff():
 func add_food(food):
 	stuff.append(food)
 	show_stuff()
+	
+func matches(dish):
+	var need = Data.recipes[dish]
+	if need.size() != stuff.size():
+		return false
+	for n in need:
+		if not stuff.has(n):
+			return false
+	return true
+	
+func clear():
+	stuff = []
+	show_stuff()
+		
 
 	

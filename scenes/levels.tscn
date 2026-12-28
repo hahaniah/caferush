@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://hoqm8iugg02o"]
+
+[node name="Levels" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Bg" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.9137255, 0.78039217, 1)
+
+[node name="Header" type="Label" parent="."]
+layout_mode = 0
+offset_left = 470.0
+offset_top = 50.0
+offset_right = 725.0
+offset_bottom = 117.0
+theme_override_colors/font_color = Color(0.3529412, 0.24313726, 0.21176471, 1)
+theme_override_font_sizes/font_size = 48
+text = "pick a level"
+
+[node name="Grid" type="GridContainer" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 220.0
+offset_right = 240.0
+offset_bottom = 260.0
+columns = 5
+
+[node name="BackBtn" type="Button" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 630.0
+offset_right = 102.0
+offset_bottom = 672.0
+theme_override_font_sizes/font_size = 24
+text = "back"
