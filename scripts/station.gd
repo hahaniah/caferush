@@ -71,3 +71,6 @@ func reset():
 	food = ""
 	modulate = Color(1, 1, 1)
 	lbl.text = label_text
+func finish_now():
+	if state == "cooking":
+		timer = 0

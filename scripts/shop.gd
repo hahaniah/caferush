@@ -36,12 +36,44 @@ func make_shop():
 		row.add_child(b)
 
 		$List.add_child(row)
-
+	var head = Label.new()
+	head.text = "boosters"
+	head.add_theme_font_size_override("font_size", 28)
+	head.add_theme_color_override("font_color", Color("5a3e36"))
+	$List.add_child(head)
+	
+	for bi in Data.boost_info:
+		var row = HBoxContainer.new()
+		
+		var lbl = Label.new()
+		lbl.text = bi["name"] + " (have " + str(Game.boosts_left(bi["key"])) + ")"
+		lbl.custom_minimum_size = Vector2(300, 0)
+		lbl.add_theme_font_size_override("font_size", 22)
+		lbl.add_theme_color_override("font_color", Color("5a3e36"))
+		row.add_child(lbl)
+		
+		var b = Button.new()
+		b.text = "buy " + str(bi["cost"]) + "coins"
+		b.add_theme_font_size_override("font_size", 22)
+		b.pressed.connect(func(): buy_boost(bi["key"], bi["cost"]))
+		row.add_child(b)
+		
+		$List.add_child(row)
+	
 func buy(key, price):
 	if Game.bank < price:
 		$BankLabel.text = "not enough coins :("
 		return
 	Game.bank -= price
 	Game.upg[key] = Game.upg_lvl(key) + 1
+	Game.save_game()
+	make_shop()
+	
+func buy_boost(key, cost):
+	if Game.back < cost:
+		$BankLabel.text = "not enough coins :("
+		return
+	Game.bank -= cost
+	Game.boosts[key] = Game.boosts_left(key) + 1
 	Game.save_game()
 	make_shop()

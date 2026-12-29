@@ -53,4 +53,9 @@ var chapters = [
 	{"name": "chapter 4: the food critic", "says": "a famous food critic just walked in. no pressure but shes watching every dish"},
 	{"name": "chapter 5: grand finale", "says": "everyone in town wants a meal today. this is it chef, u got this!"}
 ]
+var boost_info = [
+	{"key": "freeze","name": "freeze", "cost": 40},
+	{"key": "time", "name": "+15 sec", "cost": 50},
+	{"key": "chef", "name": "instant cook", "cost": 60}
+]
 	
